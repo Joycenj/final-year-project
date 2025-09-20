@@ -1,0 +1,37 @@
+# Python
+venv/
+.env
+*.pyc
+__pycache__/
+db.sqlite3
+
+# Django
+media/
+staticfiles/
+
+# Node / React
+node_modules/
+.next/
+dist/
+build/
+.cache/
+
+# Logs
+*.log
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Tests / Coverage
+coverage/
+.nyc_output/
+jest-cache/
+jest-dist/
+
+# Misc
+*.local
+*.swp
+*.swo
