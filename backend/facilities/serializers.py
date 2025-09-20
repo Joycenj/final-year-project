@@ -3,7 +3,31 @@ from .models import (
     Facility, Hospital, Clinic, Pharmacy, Practitioner, 
     Drug, PharmacyDrug, RoomAvailability, VisitRequest, ChatMessage
 )
+from django.contrib.auth import get_user_model
+from django.contrib.auth.password_validation import validate_password
 
+
+User = get_user_model()
+
+class UserSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = User
+        fields = ("id", "username", "email", "role")
+
+class RegisterSerializer(serializers.ModelSerializer):
+    password = serializers.CharField(write_only=True)
+    class Meta:
+        model = User
+        fields = ("username", "email", "password", "role")
+    def validate_password(self, v):
+        validate_password(v); return v
+    def create(self, d):
+        return User.objects.create_user(
+            username=d["username"],
+            email=d.get("email", ""),
+            password=d["password"],
+            role=d.get("role", "client"),
+        )
 
 class FacilitySerializer(serializers.ModelSerializer):
     class Meta:

@@ -1,6 +1,6 @@
 import { Link, NavLink } from "react-router-dom";
-import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
+import { Button } from "components/ui/button";
+import { cn } from "lib/utils";
 import { MapPin, Stethoscope, Pill, Hospital } from "lucide-react";
 
 const navItems = [

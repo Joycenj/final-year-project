@@ -1,6 +1,10 @@
 /** @type {import('next').NextConfig} */
-const nextConfig = {
+const path = require("path");
+
+module.exports = {
   reactStrictMode: true,
-  experimental: { tsconfigPaths: true } // so "@/components/..." imports work
+  experimental: {
+    // prevents Next from thinking the workspace root is above the client app
+    outputFileTracingRoot: path.join(__dirname)
+  }
 };
-module.exports = nextConfig;

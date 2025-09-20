@@ -7,6 +7,9 @@
       "es2020"
     ],
     "allowJs": true,
+    "types": [
+      "leaflet"
+    ],
     "skipLibCheck": true,
     "strict": true,
     "noEmit": true,
@@ -17,17 +20,13 @@
     "isolatedModules": true,
     "jsx": "preserve",
     "baseUrl": ".",
-    "paths": {
-      "@/*": [
-        "*"
-      ]
-    },
     "incremental": true
   },
   "include": [
     "next-env.d.ts",
     "**/*.ts",
-    "**/*.tsx"
+    "**/*.tsx",
+    "types/*.d.ts"
   ],
   "exclude": [
     "node_modules"

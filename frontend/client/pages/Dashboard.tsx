@@ -1,57 +1,47 @@
-
+import dynamic from "next/dynamic";
+import Link from "next/link";
+import { useEffect } from "react";
+import { useRouter } from "next/router";
 import { useAuth } from "../auth";
-import MapPage from "./Map";
-import { Section } from "../components/RoleCards";
+import { Section } from "components/RoleCards";
 
-export default function Dashboard() {
-  const { user, loading } = useAuth();
+const MapView = dynamic(()=>import("../components/map/MapView"), { ssr:false });
 
-  if (loading) return <div className="container py-6 text-sm text-muted-foreground">Loading...</div>;
-  if (!user) return <div className="container py-6 text-sm text-muted-foreground">Please log in to see your dashboard.</div>;
+export default function dashboard(){
+  const { user, loading, logout } = useAuth();
+  const router = useRouter();
 
-  if (user.role === "client") {
-    return (
-      <div className="container my-6 grid gap-4">
+  useEffect(()=>{ if (!loading && !user) router.replace("/login"); }, [loading, user, router]);
+  if (loading || !user) return <div className="container note">Loading...</div>;
+
+  return (
+    <div className="container grid gap">
+      <div style={{display:"flex", justifyContent:"space-between", alignItems:"center"}}>
+        <h1 className="title">Dashboard</h1>
+        <div className="grid gap" style={{gridAutoFlow:"column"}}>
+          <Link href="/Map"><button>Open Map</button></Link>
+          <button onClick={logout}>Logout</button>
+        </div>
+      </div>
+
+      {user.role === "client" && (
         <Section title="Nearby Healthcare Facilities (for you)">
-          {/* Embed the existing Map page right inside client dashboard */}
-          <MapPage />
+          <MapView/>
         </Section>
-      </div>
-    );
-  }
+      )}
 
-  if (user.role === "pharmacy_staff") {
-    return (
-      <div className="container my-6 grid gap-4">
+      {user.role === "pharmacy_staff" && (
         <Section title="Prescription Queue">Coming soon: review & approve prescriptions.</Section>
-        <Section title="Inventory">Coming soon: manage drug stock & prices.</Section>
-      </div>
-    );
-  }
-
-  if (user.role === "hospital_staff" || user.role === "clinic_staff") {
-    return (
-      <div className="container my-6 grid gap-4">
+      )}
+      {user.role === "hospital_staff" || user.role === "clinic_staff" ? (
         <Section title="Departments & Rooms">Coming soon: manage departments and room availability.</Section>
-      </div>
-    );
-  }
-
-  if (user.role === "delivery") {
-    return (
-      <div className="container my-6 grid gap-4">
-        <Section title="My Deliveries">Coming soon: list of assigned deliveries with OTP confirmation.</Section>
-      </div>
-    );
-  }
-
-  if (user.role === "admin") {
-    return (
-      <div className="container my-6 grid gap-4">
+      ) : null}
+      {user.role === "delivery" && (
+        <Section title="My Deliveries">Coming soon: assigned deliveries & OTP confirmation.</Section>
+      )}
+      {user.role === "admin" && (
         <Section title="Admin Panel">Coming soon: user management & analytics.</Section>
-      </div>
-    );
-  }
-
-  return <div className="container py-6">Welcome, {user.username}.</div>;
+      )}
+    </div>
+  );
 }
